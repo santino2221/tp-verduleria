@@ -24,54 +24,35 @@ let contenedorProductos = document.getElementById("contenedor-productos");
 let mensajeEstado = document.getElementById("mensaje-estado");
 
 btnMostrarProductos.addEventListener("click", function () {
-  mensajeEstado.textContent = "";
+  mensajeEstado.textContent = "Cargando productos...";
 
-  let productosRef = ref(database, "productos");
-
-  get(productosRef)
-    .then(function (snapshot) {
-      if (!snapshot.exists()) {
-        throw new Error("No se encontraron datos en 'productos'");
-      }
-
-      let datos = snapshot.val();
-      let productos = [];
-
-      if (Array.isArray(datos)) {
-        productos = datos;
-      } else {
-        let claves = Object.keys(datos);
-        for (let i = 0; i < claves.length; i++) {
-          productos.push(datos[claves[i]]);
-        }
-      }
-
+  get(ref(database, "/"))
+    .then(function (datos) {
+      let productos = datos.val();
       let tarjetasHTML = "";
 
       for (let i = 0; i < productos.length; i++) {
         let producto = productos[i];
-        if (!producto) {
-          continue;
-        }
 
-        tarjetasHTML += `
-          <article class="tarjeta-producto">
-            <div class="tarjeta-emoji">${producto.emoji}</div>
-            <h2 class="tarjeta-titulo">${producto.nombre}</h2>
-            <p class="tarjeta-cientifico">${producto.nombre_cientifico}</p>
-            <p class="tarjeta-dato"><strong>Origen:</strong> ${producto.origen}</p>
-            <p class="tarjeta-dato"><strong>Temporada:</strong> ${producto.temporada}</p>
-            <p class="tarjeta-descripcion">${producto.descripcion}</p>
-          </article>
-        `;
+        if (producto) {
+          tarjetasHTML += `
+            <article class="tarjeta-producto">
+              <div class="tarjeta-emoji">${producto.emoji}</div>
+              <h2 class="tarjeta-titulo">${producto.nombre}</h2>
+              <p class="tarjeta-cientifico">${producto.nombre_cientifico}</p>
+              <p class="tarjeta-dato"><strong>Origen:</strong> ${producto.origen}</p>
+              <p class="tarjeta-dato"><strong>Temporada:</strong> ${producto.temporada}</p>
+              <p class="tarjeta-descripcion">${producto.descripcion}</p>
+            </article>
+          `;
+        }
       }
 
       contenedorProductos.innerHTML = tarjetasHTML;
+      mensajeEstado.textContent = "";
     })
-    .catch(function (error) {
-      console.error(error);
+    .catch(function () {
       contenedorProductos.innerHTML = "";
-      mensajeEstado.textContent =
-        "No se pudieron cargar los productos. Revisá la consola o la base de datos.";
+      mensajeEstado.textContent = "No se pudieron cargar los productos desde la base de datos.";
     });
 });
