@@ -1,5 +1,10 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase, ref, get} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  get
+} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
 let firebaseConfig = {
   apiKey: "AIzaSyARlGmUBE9--_qKDEm_tSGpgVi9vkL_YSA",
   authDomain: "verduleria-353a1.firebaseapp.com",
@@ -26,15 +31,28 @@ btnMostrarProductos.addEventListener("click", function () {
   get(productosRef)
     .then(function (snapshot) {
       if (!snapshot.exists()) {
-        throw new Error("No hay datos en Firebase Realtime Database");
+        throw new Error("No se encontraron datos en 'productos'");
       }
 
       let datos = snapshot.val();
-      let productos = Array.isArray(datos) ? datos : Object.values(datos);
+      let productos = [];
+
+      if (Array.isArray(datos)) {
+        productos = datos;
+      } else {
+        let claves = Object.keys(datos);
+        for (let i = 0; i < claves.length; i++) {
+          productos.push(datos[claves[i]]);
+        }
+      }
+
       let tarjetasHTML = "";
 
       for (let i = 0; i < productos.length; i++) {
         let producto = productos[i];
+        if (!producto) {
+          continue;
+        }
 
         tarjetasHTML += `
           <article class="tarjeta-producto">
@@ -54,6 +72,6 @@ btnMostrarProductos.addEventListener("click", function () {
       console.error(error);
       contenedorProductos.innerHTML = "";
       mensajeEstado.textContent =
-        "Ocurrió un error al cargar los productos desde Firebase.";
+        "No se pudieron cargar los productos. Revisá la consola o la base de datos.";
     });
 });
