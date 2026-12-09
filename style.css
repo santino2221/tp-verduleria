@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f7f2;
+  color: #1f2923;
+  padding: 24px;
+}
+
+.encabezado {
+  max-width: 1000px;
+  margin: 0 auto 24px auto;
+  text-align: center;
+}
+
+.encabezado h1 {
+  font-size: 2rem;
+  color: #235c36;
+  margin-bottom: 8px;
+}
+
+.encabezado p {
+  color: #4b5d52;
+  margin-bottom: 16px;
+}
+
+#btnMostrarProductos {
+  background-color: #2e7d46;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#btnMostrarProductos:hover {
+  background-color: #225e34;
+}
+
+#mensaje-estado {
+  max-width: 1000px;
+  margin: 0 auto 16px auto;
+  text-align: center;
+  font-weight: bold;
+  color: #b42318;
+}
+
+.grilla-productos {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.tarjeta-producto {
+  background-color: #ffffff;
+  border: 1px solid #d7e2d9;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta-emoji {
+  font-size: 2.2rem;
+}
+
+.tarjeta-titulo {
+  font-size: 1.25rem;
+  color: #1b4328;
+}
+
+.tarjeta-cientifico {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #5c6f64;
+}
+
+.tarjeta-dato {
+  font-size: 0.92rem;
+}
+
+.tarjeta-descripcion {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #334139;
+  margin-top: 4px;
+}

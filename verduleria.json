@@ -1,0 +1,50 @@
+[
+  {
+    "nombre": "Manzana",
+    "nombre_cientifico": "Malus domestica",
+    "origen": "Asia Central",
+    "temporada": "Otoño",
+    "descripcion": "Fruta redonda de pulpa firme y jugosa, muy rica en fibra, que se consume cruda, cocida o en jugos.",
+    "emoji": "🍎"
+  },
+  {
+    "nombre": "Banana",
+    "nombre_cientifico": "Musa paradisiaca",
+    "origen": "Sudeste Asiático",
+    "temporada": "Todo el año",
+    "descripcion": "Fruta alargada y curva de pulpa blanda y dulce, fuente de potasio y energía rápida.",
+    "emoji": "🍌"
+  },
+  {
+    "nombre": "Naranja",
+    "nombre_cientifico": "Citrus sinensis",
+    "origen": "Sur de China",
+    "temporada": "Invierno",
+    "descripcion": "Cítrico de gajos jugosos y sabor agridulce, famoso por su alto contenido de vitamina C.",
+    "emoji": "🍊"
+  },
+  {
+    "nombre": "Frutilla",
+    "nombre_cientifico": "Fragaria × ananassa",
+    "origen": "Europa y América",
+    "temporada": "Primavera",
+    "descripcion": "Pequeña fruta roja, dulce y aromática, con semillas en la superficie, ideal para postres y mermeladas.",
+    "emoji": "🍓"
+  },
+  {
+    "nombre": "Uva",
+    "nombre_cientifico": "Vitis vinifera",
+    "origen": "Región del Cáucaso y Medio Oriente",
+    "temporada": "Verano",
+    "descripcion": "Fruto que crece en racimos, se consume fresca o seca (pasas) y es la base para elaborar vino.",
+    "emoji": "🍇"
+  },
+  {
+    "nombre": "Sandía",
+    "nombre_cientifico": "Citrullus lanatus",
+    "origen": "África",
+    "temporada": "Verano",
+    "descripcion": "Fruta grande de pulpa roja con más de un 90% de agua, muy refrescante en los días de calor.",
+    "emoji": "🍉"
+  }
+]
