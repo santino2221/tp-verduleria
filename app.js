@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebas
 import {
   getDatabase,
   ref,
-  get
+  onValue
 } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
 
 let firebaseConfig = {
@@ -26,8 +26,11 @@ let mensajeEstado = document.getElementById("mensaje-estado");
 btnMostrarProductos.addEventListener("click", function () {
   mensajeEstado.textContent = "Cargando productos...";
 
-  get(ref(database, "/"))
-    .then(function (datos) {
+  let productosRef = ref(database, "/");
+
+  onValue(
+    productosRef,
+    function (datos) {
       let productos = datos.val();
       let tarjetasHTML = "";
 
@@ -50,9 +53,10 @@ btnMostrarProductos.addEventListener("click", function () {
 
       contenedorProductos.innerHTML = tarjetasHTML;
       mensajeEstado.textContent = "";
-    })
-    .catch(function () {
+    },
+    function () {
       contenedorProductos.innerHTML = "";
       mensajeEstado.textContent = "No se pudieron cargar los productos desde la base de datos.";
-    });
+    }
+  );
 });
